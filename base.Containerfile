@@ -1,8 +1,16 @@
 FROM quay.io/fedora/fedora
-RUN dnf install -y jq tig gh git emacs-nw emacs-pgtk fish podman pre-commit ripgrep the_silver_searcher wl-clipboard awscli vim procps-ng glibc-langpack-en file whois iputils net-tools iputils hostname psmisc pandoc python3.12-devel python3-devel libvirt-devel uv the_silver_searcher skopeo libffi-devel autoconf aclocal createrepo rsync crudini
+RUN dnf install -y jq tig gh git emacs-nw emacs-pgtk fish podman pre-commit ripgrep the_silver_searcher wl-clipboard awscli vim procps-ng glibc-langpack-en file whois iputils net-tools iputils hostname psmisc pandoc python3.12-devel python3.13-devel python3-devel libvirt-devel uv the_silver_searcher skopeo libffi-devel autoconf aclocal createrepo rsync crudini butane
 
 # Beamer
 RUN dnf install -y asciidoctor-pdf texlive-beamer texlive-wrapfig texlive-beamer texlive-capt-of texlive-ulem texlive-collection-fontsrecommended texlive-times
+
+# VSCode-Ansible
+RUN dnf install -y uv lsof go-task
+RUN ln -s /bin/go-task /usr/local/bin/task 
+
+# https://tekton.dev/docs/cli/ 
+RUN dnf copr enable -y chmouel/tektoncd-cli
+RUN dnf install -y tektoncd-cli
 
 # Google Cloud
 COPY <<EOF /etc/yum.repos.d/google-cloud-sdk.repo
@@ -16,7 +24,7 @@ gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
 EOF
 RUN dnf install -y google-cloud-cli
 
-RUN dnf install -y ipa-client ipa-admintools python3-libselinux openssl krb5-workstation openldap-clients
+RUN dnf install -y ipa-client ipa-admintools python3-libselinux openssl krb5-workstation openldap-clients krb5-devel
 RUN curl -o /etc/pki/ca-trust/source/anchors/2022-IT-Root-CA.pem https://certs.corp.redhat.com/certs/2022-IT-Root-CA.pem
 RUN curl -o /etc/pki/tls/certs/2022-IT-Root-CA.pem https://certs.corp.redhat.com/certs/2022-IT-Root-CA.pem
 RUN curl -o /etc/openldap/certs/2022-IT-Root-CA.pem https://certs.corp.redhat.com/certs/2022-IT-Root-CA.pem

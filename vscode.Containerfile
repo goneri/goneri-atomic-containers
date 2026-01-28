@@ -2,6 +2,9 @@ FROM localhost/goneri-base
 
 RUN rpm --import https://packages.microsoft.com/keys/microsoft.asc && echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null && dnf install -y code git jq tig gh git neovim fish podman pre-commit yarnpkg pipx typescript unzip
 
+# Emoji in VSCode (e.g vscode-ansible)
+RUN dnf install -y google-noto-color-emoji-fonts
+
 # for vscode-ansible's Task
 RUN dnf install -y go-task procps-ng python3-devel libssh-devel shellcheck
 
